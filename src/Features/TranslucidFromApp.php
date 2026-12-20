@@ -1,8 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Splitstack\Translucid\Features;
 
-class TranslucidFromApp
+final class TranslucidFromApp
 {
     public function resolve(mixed $scope): mixed
     {

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Splitstack\Translucid\Events;
 
 use Illuminate\Broadcasting\InteractsWithSockets;
@@ -11,7 +13,7 @@ use Illuminate\Queue\SerializesModels;
 use Splitstack\Translucid\Concerns\ResolvesTranslucidPayload;
 use Splitstack\Translucid\Translucid;
 
-class TranslucidUpdated implements ShouldBroadcastNow
+final class TranslucidUpdated implements ShouldBroadcastNow
 {
     use Dispatchable, InteractsWithSockets, ResolvesTranslucidPayload, SerializesModels;
 

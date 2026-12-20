@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Splitstack\Translucid\Events;
 
 use Illuminate\Broadcasting\InteractsWithSockets;
@@ -11,7 +13,7 @@ use Illuminate\Queue\SerializesModels;
 use Splitstack\Translucid\Concerns\ResolvesTranslucidPayload;
 use Splitstack\Translucid\Translucid;
 
-class TranslucidDeleted implements ShouldBroadcast
+final class TranslucidDeleted implements ShouldBroadcast
 {
     use Dispatchable, InteractsWithSockets, ResolvesTranslucidPayload, SerializesModels;
 

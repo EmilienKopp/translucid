@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Splitstack\Translucid\Concerns;
 
 trait ResolvesTranslucidPayload

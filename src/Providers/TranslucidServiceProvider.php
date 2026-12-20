@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Splitstack\Translucid\Providers;
 
 use Illuminate\Support\ServiceProvider;
@@ -7,7 +9,7 @@ use Splitstack\Translucid\Console\Commands\TranslucidListen;
 use Splitstack\Translucid\Contracts\TenantDriver;
 use Splitstack\Translucid\Translucid;
 
-class TranslucidServiceProvider extends ServiceProvider
+final class TranslucidServiceProvider extends ServiceProvider
 {
     public function register(): void
     {

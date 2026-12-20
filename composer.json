@@ -1,6 +1,7 @@
 {
     "name": "splitstack/translucid",
     "type": "library",
+    "version": "0.1.3",
     "description": "Realtime model updates for Laravel via Postgres LISTEN/NOTIFY or Eloquent lifecycle events",
     "keywords": [
         "laravel",

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Splitstack\Translucid\Tenancy;
 
 use Illuminate\Support\Facades\DB;
@@ -8,7 +10,7 @@ use Spatie\Multitenancy\Contracts\IsTenant;
 use Spatie\Multitenancy\Models\Tenant;
 use Splitstack\Translucid\Contracts\TenantDriver;
 
-class SpatieMultitenancyDriver implements TenantDriver
+final class SpatieMultitenancyDriver implements TenantDriver
 {
     public function resolveChannel(): string
     {

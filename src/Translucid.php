@@ -1,26 +1,28 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Splitstack\Translucid;
 
 use Closure;
 use Illuminate\Support\Facades\DB;
 use PDO;
 
-class Translucid
+final class Translucid
 {
-    protected static ?Closure $channelResolver = null;
+    private static ?Closure $channelResolver = null;
 
-    protected static ?Closure $listenConnectionsResolver = null;
+    private static ?Closure $listenConnectionsResolver = null;
 
     public static function resolveChannelUsing(Closure $callback): void
     {
-        static::$channelResolver = $callback;
+        self::$channelResolver = $callback;
     }
 
     public static function resolveChannel(): string
     {
-        if (static::$channelResolver) {
-            return (static::$channelResolver)();
+        if (self::$channelResolver) {
+            return (self::$channelResolver)();
         }
 
         return config('translucid.default_channel', 'translucid');
@@ -28,7 +30,7 @@ class Translucid
 
     public static function resolveListenConnectionsUsing(Closure $callback): void
     {
-        static::$listenConnectionsResolver = $callback;
+        self::$listenConnectionsResolver = $callback;
     }
 
     /**
@@ -36,8 +38,8 @@ class Translucid
      */
     public static function resolveListenConnections(): array
     {
-        if (static::$listenConnectionsResolver) {
-            return (static::$listenConnectionsResolver)();
+        if (self::$listenConnectionsResolver) {
+            return (self::$listenConnectionsResolver)();
         }
 
         $config = DB::connection()->getConfig();

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Splitstack\Translucid\Console\Commands;
 
 use Illuminate\Console\Command;
@@ -15,11 +17,11 @@ use function Laravel\Prompts\info;
 use function Laravel\Prompts\intro;
 use function Laravel\Prompts\outro;
 
-class TranslucidListen extends Command
+final class TranslucidListen extends Command
 {
-    const NON_BLOCKING = 0;
+    public const NON_BLOCKING = 0;
 
-    const CHANNEL = 'translucid';
+    public const CHANNEL = 'translucid';
 
     /**
      * The name and signature of the console command.
@@ -105,6 +107,11 @@ class TranslucidListen extends Command
         return 0;
     }
 
+    public function resolveFeatureScopeUsing(?callable $scope): ?string
+    {
+        return $scope ? $scope() : null;
+    }
+
     private function parsePayload(string $payload): array
     {
         $data = json_decode($payload, true);
@@ -129,10 +136,5 @@ class TranslucidListen extends Command
                 'event' => $event,
             ],
         ];
-    }
-
-    public function resolveFeatureScopeUsing(?callable $scope): ?string
-    {
-        return $scope ? $scope() : null;
     }
 }
